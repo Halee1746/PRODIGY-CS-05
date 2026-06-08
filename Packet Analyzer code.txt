@@ -1,0 +1,24 @@
+from scapy.all import rdpcap, IP
+
+pcap_file = input("Enter the PCAP file name: ")
+
+try:
+    packets = rdpcap(pcap_file)
+
+    print(f"\nTotal Packets: {len(packets)}\n")
+
+    for i, packet in enumerate(packets, start=1):
+        print(f"Packet #{i}")
+
+        if IP in packet:
+            print("Source IP      :", packet[IP].src)
+            print("Destination IP :", packet[IP].dst)
+            print("Protocol       :", packet[IP].proto)
+
+        print("Packet Length  :", len(packet))
+        print("-" * 40)
+
+except FileNotFoundError:
+    print("PCAP file not found.")
+except Exception as e:
+    print("Error:", e)
